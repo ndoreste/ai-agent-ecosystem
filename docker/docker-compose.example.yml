@@ -1,0 +1,23 @@
+services:
+  agent-gateway:
+    image: example/ai-agent-gateway:latest
+    container_name: ai-agent-gateway
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    ports:
+      - "8080:8080"
+
+  automation-worker:
+    image: example/automation-worker:latest
+    container_name: automation-worker
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+
+# This is an example only. Replace images and paths for your real deployment.
