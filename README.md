@@ -84,12 +84,7 @@ Use `docker/env.example` as the only public environment template.
 
 ## Example deployment concept
 
-```bash
-cd docker
-cp env.example .env
-# Fill placeholders locally only. Never commit .env.
-docker compose -f docker-compose.example.yml up -d
-```
+`docker/docker-compose.example.yml` is an illustrative example only. Its images are placeholders that do not exist, so it is not meant to be run as-is.
 
 ## Status
 

@@ -1,6 +1,15 @@
+# EJEMPLO ILUSTRATIVO - NO EJECUTABLE TAL CUAL
+#
+# Este fichero solo muestra la forma general del despliegue (servicios,
+# volúmenes persistentes y configuración por variables de entorno).
+# Las imágenes "example/*" son marcadores de posición y no existen en ningún
+# registro, por lo que `docker compose up` fallará si se lanza sin cambios.
+# La configuración real del despliegue es privada y no forma parte de este
+# repositorio.
+
 services:
   agent-gateway:
-    image: example/ai-agent-gateway:latest
+    image: example/ai-agent-gateway:latest # marcador de posición
     container_name: ai-agent-gateway
     restart: unless-stopped
     env_file:
@@ -12,12 +21,10 @@ services:
       - "8080:8080"
 
   automation-worker:
-    image: example/automation-worker:latest
+    image: example/automation-worker:latest # marcador de posición
     container_name: automation-worker
     restart: unless-stopped
     env_file:
       - .env
     volumes:
       - ./data:/app/data
-
-# This is an example only. Replace images and paths for your real deployment.
